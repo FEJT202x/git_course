@@ -1,0 +1,55 @@
+#GIT
+----
+init
+ config 
+    user.name "."
+    user.email "."
+    defaultBranch main
+    global core.editor "vim"
+
+touch read.me
+vim .gitignore
+opciones para git |add| : 
+
+
+
+##*add*
+Para un flujo profesional y técnico, hay más opciones que permiten un control quirúrgico sobre el Staging Area. Aunque las anteriores son las del "día a día", estas otras completan el espectro de posibilidades de git add:
+1. Las opciones de "Todo el Proyecto" vs "Directorio Actual"
+
+* git add -A (o --all): Añade absolutamente todo en el repositorio, sin importar en qué carpeta estés parado.
+* git add .: Solo añade lo que esté en tu carpeta actual y sus subcarpetas. Si estás en una subcarpeta y hubo cambios en la raíz, . no los verá, pero -A sí.
+
+2. El modo "Ignorar los Ignorados" (-f o --force)
+Si por alguna razón técnica necesitas subir un archivo que tu .gitignore está bloqueando (por ejemplo, un binario específico que excepcionalmente debe estar en el repo):
+
+* Comando: $ git add -f <archivo-ignorado>
+* Uso: Rompe la regla del .gitignore solo para ese archivo.
+
+3. El modo "No crear archivos nuevos" (--no-all o --ignore-removal)
+
+* git add --no-all .: Añade archivos nuevos y modificados, pero no registra los archivos que borraste.
+* git add -u (mencionado antes): Es el opuesto; registra modificaciones y borrados, pero ignora los archivos nuevos.
+
+4. El modo de "Intención de añadir" (-N o --intent-to-add)
+Este es muy útil para el flujo de parches (git add -p).
+
+* Comando: $ git add -N <archivo-nuevo>
+* Qué hace: Le dice a Git: "Sé que este archivo es nuevo, aún no lo metas al Staging, pero tenlo en cuenta para que cuando haga un git diff me muestre los cambios como si ya estuviera rastreado".
+
+5. Control de espacios de línea (--renormalize)
+
+* Comando: $ git add --renormalize .
+* Uso: Obliga a Git a revisar todos los archivos para corregir problemas de fin de línea (LF vs CRLF), aplicando las reglas de tu archivo .gitattributes.
+
+------------------------------
+Resumen Técnico de add
+En el flujo directo que estamos armando:
+
+   1. git add . es tu estándar.
+   2. git add -p es tu herramienta de precisión cuando trabajas en Vim y quieres separar cambios.
+   3. git add -n es tu auditoría antes de confirmar.
+
+¿Te parece si cerramos esta fase de "preparación" y pasamos a realizar el primer commit usando Vim para documentar el inicio del proyecto?
+
+<!-- vim: set ft=help : -->
